@@ -1,120 +1,110 @@
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { FaGithub } from "react-icons/fa";
-import { FaLinkedin } from "react-icons/fa";
-import { FaAngleDoubleDown } from "react-icons/fa";
-import { Element, Link } from "react-scroll";
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import { profile } from "../data";
 
-const Hero = () => {
+function Typewriter({ words }) {
+  const [index, setIndex] = useState(0);
+  const [text, setText] = useState("");
+  const [deleting, setDeleting] = useState(false);
 
-  useGSAP(() => {
-    const tl = gsap.timeline();
-
-    tl.from(".hero-section h1", {
-      y: -20,
-      duration: 0.5,
-      opacity: 0,
-      delay: 0.5,
-    });
-
-    tl.from(".hero-section h3", {
-      opacity: 0,
-      y: -10,
-      duration: 0.4
-    });
-
-    tl.from(".social-icon", {
-      opacity: 0,
-      scale: 0,
-      stagger: 0.2,
-      duration: 0.5,
-      ease: "back.out(1.7)",
-    });
-
-    tl.from("#scroll-btn", {
-      opacity: 0,
-      y: -10,
-      duration: 0.8
-    });
-
-    // tl.to(".hero-section h1", {
-    //   color: "yellow",
-    //   repeat: -1,
-    //   yoyo: true,
-    //   duration: 1.5,
-    //   ease: "power1.inOut",
-    // });
-
-    // tl.to(".hero-section h3", {
-    //   color: "yellow",
-    //   repeat: -1,
-    //   yoyo: true,
-    //   duration: 1.5,
-    //   ease: "power1.inOut",
-    // });
-
-    // tl.to(".social-icon", {
-    //   scale: 1.1,
-    //   repeat: -1,
-    //   yoyo: true,
-    //   ease: "sine.inOut",
-    //   duration: 1.5,
-    // });
-
-    gsap.to("#scroll-btn", {
-      y: 10,
-      repeat: -1,
-      yoyo: true,
-      duration: 1.5,
-      ease: "power1.inOut",
-    });
-
-  });
+  useEffect(() => {
+    const word = words[index % words.length];
+    const delay = deleting ? 40 : text === word ? 1400 : 90;
+    const t = setTimeout(() => {
+      if (!deleting && text === word) return setDeleting(true);
+      if (deleting && text === "") {
+        setDeleting(false);
+        return setIndex((i) => i + 1);
+      }
+      setText(word.slice(0, text.length + (deleting ? -1 : 1)));
+    }, delay);
+    return () => clearTimeout(t);
+  }, [text, deleting, index, words]);
 
   return (
-    <>
-      <Element name="home" className="hero-section w-full h-[70%] flex flex-col justify-center items-center p-3 mt-16">
-        <div
-          className="w-full flex flex-col items-center justify-center p-5">
-          <h1
-            style={{
-              fontSize: "clamp(1.5rem, 3.15vw, 3rem)",
-              fontFamily: '"Press Start 2P", system-ui'
-            }}
-            className="max-w-[90%] text-center font-bold shadow-sm py-2 px-4 rounded-lg shadow-black/70"
-          >Hi, I&apos;m Anurag Uranw,</h1>
-          <h3
-            style={{
-              fontSize: "clamp(1rem, 2vw, 2rem)",
-              fontFamily: '"Press Start 2P", system-ui'
-            }}
-            className="max-w-[90%] text-center mt-4 font-bold shadow-sm py-2 px-4 rounded-lg shadow-black/70"
-          >a Full Stack Developer</h3>
-        </div>
-        <div className="w-full p-3 flex justify-center items-center gap-3 ">
-          <a
-            className="social-icon text-3xl p-1 shadow-sm shadow-black rounded-lg hover:text-white hover:bg-black"
-            href="https://www.linkedin.com/in/anurag-uranw-b07534267/"
-            target="_blank"
-            rel="noopener noreferrer"
-          ><FaLinkedin /></a>
-          <a
-            className="social-icon text-3xl p-1 shadow-sm shadow-black rounded-lg hover:text-white hover:bg-black"
-            href="https://github.com/anuraguranw3"
-            target="_blank"
-            rel="noopener noreferrer"
-          ><FaGithub /></a>
-        </div>
-      </Element>
-      <button
-        id="scroll-btn"
-        className="block p-2 mx-auto text-3xl"
-        type="button"
-      >
-        <Link to="skills" smooth={true} duration={500} offset={-60}><FaAngleDoubleDown /></Link>
-      </button>
-    </>
+    <span className="gradient-text">
+      {text}
+      <span className="animate-blink ml-0.5 text-accent2">|</span>
+    </span>
   );
+}
+
+const container = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.15, delayChildren: 0.3 } },
+};
+const item = {
+  hidden: { opacity: 0, y: 30 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
 };
 
-export default Hero;
+export default function Hero() {
+  return (
+    <section id="home" className="relative flex min-h-screen items-center overflow-hidden px-6">
+      {/* animated blobs */}
+      <div aria-hidden className="absolute inset-0 z-0">
+        <div className="animate-blob absolute left-[10%] top-[20%] h-72 w-72 rounded-full bg-accent/30 blur-3xl" />
+        <div
+          className="animate-blob absolute right-[10%] top-[30%] h-80 w-80 rounded-full bg-accent2/20 blur-3xl"
+          style={{ animationDelay: "-5s" }}
+        />
+        <div
+          className="animate-blob absolute bottom-[10%] left-[40%] h-72 w-72 rounded-full bg-accent3/20 blur-3xl"
+          style={{ animationDelay: "-9s" }}
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.03)_1px,transparent_1px)] bg-size-[48px_48px] mask-[radial-gradient(ellipse_at_center,black,transparent_75%)]" />
+      </div>
+
+      <motion.div
+        variants={container}
+        initial="hidden"
+        animate="show"
+        className="relative z-10 mx-auto w-full max-w-6xl"
+      >
+        <motion.p variants={item} className="mb-4 font-display text-accent2 font-bold text-2xl">
+          Hi there, I'm
+        </motion.p>
+        <motion.h1 variants={item} className="text-5xl font-bold leading-tight sm:text-7xl md:text-8xl">
+          {profile.name}
+        </motion.h1>
+        <motion.h2 variants={item} className="mt-4 h-12 text-3xl font-medium sm:text-5xl">
+          <Typewriter words={profile.roles} />
+        </motion.h2>
+        <motion.p variants={item} className="mt-6 max-w-xl text-lg text-gray-400">
+          {profile.tagline}
+        </motion.p>
+
+        <motion.div variants={item} className="mt-10 flex flex-wrap gap-4">
+          <motion.a
+            href="#projects"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.97 }}
+            className="rounded-full bg-gradient-to-r from-accent to-accent3 px-8 py-3 font-medium text-white shadow-lg shadow-accent/30"
+          >
+            View my work
+          </motion.a>
+          <motion.a
+            href="#contact"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.97 }}
+            className="rounded-full border border-white/20 px-8 py-3 font-medium text-white backdrop-blur transition hover:border-accent2 hover:text-accent2"
+          >
+            Contact me
+          </motion.a>
+        </motion.div>
+      </motion.div>
+
+      <motion.a
+        href="#about"
+        aria-label="Scroll down"
+        className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2"
+        animate={{ y: [0, 10, 0] }}
+        transition={{ repeat: Infinity, duration: 1.6 }}
+      >
+        <div className="flex h-10 w-6 justify-center rounded-full border-2 border-white/30 pt-2">
+          <div className="h-2 w-1 rounded-full bg-white/70" />
+        </div>
+      </motion.a>
+    </section>
+  );
+}
