@@ -20,9 +20,8 @@ export default function Navbar() {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled ? "bg-ink/70 backdrop-blur-lg border-b border-white/5" : ""
-      }`}
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${scrolled ? "bg-ink/70 backdrop-blur-lg border-b border-white/5" : ""
+        }`}
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <a href="#home" className="font-display text-2xl font-bold">
@@ -55,25 +54,29 @@ export default function Navbar() {
         </button>
       </nav>
 
-      <motion.div
-        initial={false}
-        animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
-        className="overflow-hidden bg-ink/95 md:hidden"
+      <div
+        className={`grid bg-ink/95 transition-all duration-300 ease-out md:hidden ${open ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"
+          }`}
       >
-        <ul className="flex flex-col gap-4 px-6 pb-6">
-          {navLinks.map((l) => (
-            <li key={l}>
-              <a href={`#${l.toLowerCase()}`} onClick={() => setOpen(false)} className="text-gray-300">
-                {l}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </motion.div>
-
+        <div className="overflow-hidden">
+          <ul className="flex flex-col gap-4 px-6 pb-6 text-center text-xl">
+            {navLinks.map((l) => (
+              <li key={l}>
+                <a
+                  href={`#${l.toLowerCase()}`}
+                  onClick={() => setOpen(false)}
+                  className="text-gray-300"
+                >
+                  {l}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
       <motion.div
         style={{ scaleX: progress }}
-        className="h-0.5 origin-left bg-gradient-to-r from-accent via-accent2 to-accent3"
+        className="h-0.5 origin-left bg-linear-to-r from-accent via-accent2 to-accent3"
       />
     </motion.header>
   );
