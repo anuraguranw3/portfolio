@@ -40,7 +40,7 @@ const item = {
 
 export default function Hero() {
   return (
-    <section id="home" className="relative flex min-h-screen items-center overflow-hidden px-6">
+    <section id="home" className="relative flex min-h-screen items-center overflow-hidden py-10 px-6">
       {/* animated blobs */}
       <div aria-hidden className="absolute inset-0 z-0">
         <div className="animate-blob absolute left-[10%] top-[20%] h-72 w-72 rounded-full bg-accent/30 blur-3xl" />
@@ -61,16 +61,16 @@ export default function Hero() {
         animate="show"
         className="relative z-10 mx-auto w-full max-w-6xl"
       >
-        <motion.p variants={item} className="mb-4 font-display text-accent2 font-bold text-2xl">
+        <motion.p variants={item} className="mb-4 font-display text-accent2 font-bold text-xl md:text-2xl">
           Hi there, I'm
         </motion.p>
-        <motion.h1 variants={item} className="text-5xl font-bold leading-tight sm:text-7xl md:text-8xl">
+        <motion.h1 variants={item} className="text-4xl font-bold leading-tight sm:text-6xl md:text-8xl">
           {profile.name}
         </motion.h1>
-        <motion.h2 variants={item} className="mt-4 h-12 text-3xl font-medium sm:text-5xl">
+        <motion.h2 variants={item} className="mt-4 h-12 text-2xl font-medium sm:text-4xl md:text-6xl">
           <Typewriter words={profile.roles} />
         </motion.h2>
-        <motion.p variants={item} className="mt-6 max-w-xl text-lg text-gray-400">
+        <motion.p variants={item} className="mt-6 max-w-xl text-md md:text-lg text-gray-400">
           {profile.tagline}
         </motion.p>
 
@@ -79,7 +79,7 @@ export default function Hero() {
             href="#projects"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.97 }}
-            className="rounded-full bg-gradient-to-r from-accent to-accent3 px-8 py-3 font-medium text-white shadow-lg shadow-accent/30"
+            className="rounded-full bg-linear-to-r from-accent to-accent3 text-sm md:text-lg px-4 md:px-8 py-3 font-medium text-white shadow-lg shadow-accent/30"
           >
             View my work
           </motion.a>
@@ -87,7 +87,7 @@ export default function Hero() {
             href="#contact"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.97 }}
-            className="rounded-full border border-white/20 px-8 py-3 font-medium text-white backdrop-blur transition hover:border-accent2 hover:text-accent2"
+            className="rounded-full border  border-white/20 text-sm md:text-lg px-4 md:px-8 py-3 font-medium text-white backdrop-blur transition hover:border-accent2 hover:text-accent2"
           >
             Contact me
           </motion.a>

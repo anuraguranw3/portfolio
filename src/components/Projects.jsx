@@ -63,7 +63,7 @@ export default function Projects() {
   return (
     <section id="projects" className="relative z-10 mx-auto max-w-6xl px-6 py-28">
       <Reveal>
-        <h2 className="mb-12 text-4xl font-bold sm:text-5xl">
+        <h2 className="mb-12 text-3xl font-bold sm:text-5xl">
           Featured <span className="gradient-text">projects</span>
         </h2>
       </Reveal>

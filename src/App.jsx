@@ -19,7 +19,7 @@ export default function App() {
         <Projects />
         <Contact />
       </main>
-      <footer className="relative z-10 border-t border-white/5 py-8 text-center text-sm text-gray-500">
+      <footer className="relative z-10 border-t border-white/5 py-8 px-3 text-center text-sm text-gray-500">
         © {new Date().getFullYear()} {profile.name}. Built with React, Tailwind and Framer Motion.
       </footer>
     </div>

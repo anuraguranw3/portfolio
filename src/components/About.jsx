@@ -26,13 +26,13 @@ export default function About() {
   return (
     <section id="about" className="relative z-10 mx-auto max-w-6xl px-6 py-28">
       <Reveal>
-        <h2 className="mb-12 text-4xl font-bold sm:text-5xl">
+        <h2 className="mb-12 text-3xl font-bold sm:text-5xl">
           About <span className="gradient-text">me</span>
         </h2>
       </Reveal>
 
       <div className="grid items-center gap-12 md:grid-cols-2">
-        <div className="space-y-5 text-lg leading-relaxed text-gray-400">
+        <div className="space-y-5 text-md sm:text-lg leading-relaxed text-gray-400">
           {about.text.map((p, i) => (
             <Reveal key={i} delay={i * 0.15}>
               <p>{p}</p>
@@ -40,11 +40,11 @@ export default function About() {
           ))}
         </div>
 
-        <div className="grid grid-cols-3 gap-4">
+        <div className="flex flex-wrap justify-center gap-4">
           {about.stats.map((s, i) => (
             <Reveal key={s.label} delay={0.1 * i}>
-              <div className="rounded-2xl border border-white/10 bg-panel p-6 text-center transition hover:-translate-y-1 hover:border-accent/50">
-                <div className="font-display text-4xl font-bold text-white">
+              <div className="rounded-2xl border border-white/10 bg-panel p-4 sm:p-6 text-center transition hover:-translate-y-1 hover:border-accent/50">
+                <div className="font-display text-xl sm:text-4xl font-bold text-white">
                   <Counter value={s.value} suffix={s.suffix} />
                 </div>
                 <p className="mt-2 text-sm text-gray-500">{s.label}</p>

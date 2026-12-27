@@ -4,10 +4,10 @@ import { skills } from "../data";
 export default function Skills() {
   const row = [...skills, ...skills];
   return (
-    <section id="skills" className="relative z-10 py-28">
+    <section id="skills" className="relative z-10 py-22">
       <div className="mx-auto max-w-6xl px-6">
         <Reveal>
-          <h2 className="mb-12 text-4xl font-bold sm:text-5xl">
+          <h2 className="mb-12 text-3xl font-bold sm:text-5xl">
             My <span className="gradient-text">skills</span>
           </h2>
         </Reveal>
